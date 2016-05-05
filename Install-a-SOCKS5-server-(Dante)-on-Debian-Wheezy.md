@@ -181,3 +181,41 @@ socks pass {
 ```
 # /etc/init.d/sockd start
 ```
+
+## Example Conf with rotation: same-same
+
+```
+method: username
+internal: eth0 port = 31337
+internal: eth0:1 port = 31337
+internal: eth0:2 port = 31337
+internal: eth0:3 port = 31337
+internal: eth0:4 port = 31337
+internal: eth0:5 port = 31337
+internal: eth0:6 port = 31337
+internal: eth0:7 port = 31337
+internal: eth0:8 port = 31337
+internal: eth0:9 port = 31337
+external: eth0
+external: eth0:1
+external: eth0:2
+external: eth0:3
+external: eth0:4
+external: eth0:5
+external: eth0:6
+external: eth0:7
+external: eth0:8
+external: eth0:9
+external.rotation: same-same
+client pass {
+from: 0.0.0.0/0 port 1-65535 to: 0.0.0.0/0
+}
+pass {
+from: 0.0.0.0/0 to: 0.0.0.0/0
+method: username
+user: VALID_LINUX_USER
+protocol: tcp udp
+}
+
+
+```
